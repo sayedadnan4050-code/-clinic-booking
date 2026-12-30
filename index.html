@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dr. Apoorva Singh Clinic, Lucknow — appointment booking, fees, timing aur Clinic Assistant chatbot.">
+<link rel="icon" href="data:,">
+<title>Dr. Apoorva Singh Clinic — Booking, Fees & Timing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f8f7; --surface:#ffffff; --surface2:#eaf4f2; --softblue:#e6f0fb;
+  --ink:#12302c; --muted:#55706b; --line:#d7e6e2;
+  --teal:#0b6e63; --teal-dark:#073b36; --teal-bright:#0e8a7a;
+  --amber:#b7791f; --danger:#b3261e; --danger-bg:#fdeceb;
+  --ok:#137547; --ok-bg:#e5f4ec; --wa:#128c4a;
+  --shadow:0 10px 30px rgba(7,59,54,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1715; --surface:#122522; --surface2:#17302c; --softblue:#16283d;
+    --ink:#e8f3f1; --muted:#a7c2bc; --line:#25423d;
+    --teal:#2bb3a0; --teal-dark:#0d2b27; --teal-bright:#35c4ae;
+    --amber:#e0a93e; --danger:#ff9d94; --danger-bg:#3a1d1a;
+    --ok:#6fd598; --ok-bg:#143527; --wa:#25b364;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.55;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 76px);}
+h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.2;margin:0}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--teal);
+  display:grid;place-items:center;color:#fff}
+.brand b{display:block;font-size:1.02rem;line-height:1.15}
+.brand small{color:var(--muted);font-size:.8rem}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;
+  padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--surface2)}
+.nav .nav-book{background:var(--teal);color:#fff;white-space:nowrap}
+.nav .nav-book:hover{background:var(--teal-bright)}
+@media(max-width:640px){.nav a:not(.nav-book){display:none}.brand small{display:none}.brand b{font-size:.92rem}.nav .nav-book{padding:10px 13px;font-size:.9rem}}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(160deg,var(--teal-dark) 0%,#0a554c 55%,#0d6e7e 130%);color:#eef7f5}
+@media(prefers-color-scheme:dark){.hero{background:linear-gradient(160deg,#06231f,#083a34 60%,#0a3d4a 130%)}}
+.hero-in{display:grid;grid-template-columns:1.25fr .85fr;gap:34px;padding-top:44px;padding-bottom:40px;align-items:center}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;padding-top:30px;padding-bottom:28px;gap:22px}}
+.status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 4px rgba(126,226,168,.25)}
+.status-pill.closed .status-dot{background:#ffb59d;box-shadow:0 0 0 4px rgba(255,181,157,.22)}
+.hero h1{font-size:clamp(2rem,5.4vw,3.2rem);margin:16px 0 8px;color:#fff}
+.hero .quals{font-size:1.08rem;color:#cfe8e2;margin:0 0 6px;font-weight:600}
+.hero .sub{color:#d9ede8;margin:0;max-width:34rem}
+.rating{display:flex;align-items:center;gap:9px;margin-top:16px;font-weight:700}
+.stars{color:#ffc95c;letter-spacing:2px;font-size:1.05rem}
+.rating small{font-weight:500;color:#cfe8e2}
+.hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:13px;
+  padding:13px 20px;font-weight:800;font-size:1rem;text-decoration:none;min-height:50px;
+  transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-white{background:#fff;color:#073b36}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.65)}
+.btn-teal{background:var(--teal);color:#fff;width:100%}
+.btn-teal:hover{background:var(--teal-bright)}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.ecg{width:100%;height:44px;margin-top:24px;opacity:.85}
+.ecg path{fill:none;stroke:#7ee2c8;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;
+  stroke-dasharray:900;stroke-dashoffset:900;animation:ecgdraw 3.6s linear infinite}
+@keyframes ecgdraw{to{stroke-dashoffset:-900}}
+@media(prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+.doctor-card{background:var(--surface);color:var(--ink);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.doctor-head{display:flex;gap:15px;align-items:center}
+.avatar{width:66px;height:66px;flex:0 0 66px;border-radius:50%;background:var(--softblue);
+  color:var(--teal);display:grid;place-items:center;font-family:"Lora",serif;font-size:1.5rem;font-weight:700;
+  border:3px solid var(--surface2)}
+.doctor-head h2{font-size:1.35rem}
+.doctor-head p{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+.cred-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+.cred-list li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem}
+.cred-list svg{flex:0 0 20px;margin-top:3px;color:var(--teal)}
+
+/* ---------- Sections ---------- */
+section{padding-top:38px;padding-bottom:6px}
+.sec-head{max-width:42rem;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.1rem);margin-bottom:6px}
+.sec-head p{margin:0;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow)}
+.card h3{font-size:1.18rem;margin-bottom:8px}
+.card .icon{width:46px;height:46px;border-radius:13px;background:var(--surface2);color:var(--teal);
+  display:grid;place-items:center;margin-bottom:13px}
+.fee-big{font-size:2.1rem;font-weight:800;color:var(--teal);line-height:1.1}
+.fee-big small{font-size:1rem;color:var(--muted);font-weight:600}
+.card p{margin:6px 0;color:var(--muted)}
+.card p strong{color:var(--ink)}
+.hours-table{width:100%;border-collapse:collapse;margin-top:4px}
+.hours-table td{padding:9px 2px;border-bottom:1px dashed var(--line);font-size:1rem}
+.hours-table tr:last-child td{border-bottom:0}
+.hours-table td:last-child{text-align:right;font-weight:700}
+.today-tag{background:var(--ok-bg);color:var(--ok);font-size:.75rem;font-weight:800;
+  border-radius:999px;padding:2px 9px;margin-left:7px;vertical-align:2px}
+
+/* ---------- Booking ---------- */
+.booking-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+@media(max-width:900px){.booking-grid{grid-template-columns:1fr}}
+form .field{margin-bottom:16px}
+label.flabel{display:block;font-weight:700;margin-bottom:7px;font-size:.98rem}
+label.flabel small{color:var(--muted);font-weight:500}
+input[type=text],input[type=tel],input[type=number],select,textarea{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface);min-height:50px;font-size:1.02rem}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.visit-types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.visit-types label{border:2px solid var(--line);border-radius:14px;padding:15px;cursor:pointer;
+  display:block;background:var(--surface);min-height:44px}
+.visit-types input{position:absolute;opacity:0;pointer-events:none}
+.visit-types label:has(input:checked){border-color:var(--teal);background:var(--surface2)}
+.visit-types label:has(input:focus-visible){outline:3px solid var(--teal-bright);outline-offset:2px}
+.visit-types b{display:block;font-size:1.02rem}
+.visit-types .vfee{font-size:1.45rem;font-weight:800;color:var(--teal)}
+.visit-types small{color:var(--muted);display:block}
+.slots{display:flex;flex-wrap:wrap;gap:9px}
+.slot{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:10px 16px;font-weight:700;min-height:46px;font-size:.98rem}
+.slot[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.slot:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.slot-note{color:var(--muted);font-size:.92rem;margin:8px 0 0}
+.form-error{display:none;background:var(--danger-bg);color:var(--danger);border-radius:12px;
+  padding:13px 16px;font-weight:700;margin-bottom:16px}
+.form-error.show{display:block}
+.confirm-note{background:var(--softblue);border-radius:12px;padding:14px 16px;font-size:.96rem;margin:16px 0}
+.success{display:none;border:2px solid var(--ok);background:var(--ok-bg);border-radius:var(--radius);padding:22px;margin-top:18px}
+.success.show{display:block}
+.success h3{color:var(--ok);font-size:1.3rem;margin-bottom:8px}
+.token{font-size:1.5rem;font-weight:800;letter-spacing:1px}
+.summary-list{margin:12px 0;padding:0;list-style:none;display:grid;gap:5px}
+.summary-list li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:6px 0}
+.summary-list li span:first-child{color:var(--muted)}
+.summary-list li span:last-child{font-weight:700;text-align:right}
+.my-booking{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--surface)}
+.my-booking .mb-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.my-booking b{font-size:1.05rem}
+.my-booking p{margin:3px 0;color:var(--muted);font-size:.95rem}
+.cancel-btn{background:var(--danger-bg);color:var(--danger);border:0;border-radius:10px;
+  padding:9px 14px;font-weight:800;min-height:42px;flex:0 0 auto}
+.empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:14px;padding:20px;text-align:center}
+
+/* ---------- Services / about / location ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.services{grid-template-columns:1fr}}
+.service{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px}
+.service h3{font-size:1.08rem;margin-bottom:5px;display:flex;gap:9px;align-items:center}
+.service h3 svg{color:var(--teal);flex:0 0 21px}
+.service p{margin:0;color:var(--muted);font-size:.95rem}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-grid p{color:var(--muted)}
+.about-grid p strong{color:var(--ink)}
+address{font-style:normal;font-size:1.05rem;line-height:1.65}
+.loc-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:16px}
+.btn-soft{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.emergency{background:var(--danger-bg);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent);
+  border-radius:var(--radius);padding:20px 22px;display:flex;gap:15px;align-items:flex-start}
+.emergency svg{flex:0 0 28px;color:var(--danger);margin-top:3px}
+.emergency p{margin:0}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:26px;padding-bottom:10px;color:var(--muted);font-size:.93rem}
+footer p{margin:5px 0}
+
+/* ---------- Bottom bar (mobile) ---------- */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);
+  border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:9px;
+  padding:9px 12px calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+.bottombar a{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;
+  padding:12px 6px;font-weight:800;text-decoration:none;min-height:50px;font-size:.98rem}
+.bb-call{background:var(--surface2);color:var(--ink)}
+.bb-wa{background:var(--wa);color:#fff}
+.bb-book{background:var(--teal);color:#fff}
+@media(min-width:821px){.bottombar{display:none}body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
+
+/* ---------- Chat ---------- */
+.chat-fab{position:fixed;right:16px;z-index:60;border:0;border-radius:999px;background:var(--teal);
+  color:#fff;font-weight:800;padding:14px 20px;min-height:54px;display:flex;gap:9px;align-items:center;
+  box-shadow:0 12px 28px rgba(7,59,54,.35);font-size:1rem;
+  bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:821px){.chat-fab{bottom:24px;right:24px}}
+.chat-panel{position:fixed;z-index:70;right:14px;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-width:430px;margin-left:auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.30);display:none;flex-direction:column;
+  height:min(640px,calc(100dvh - 40px));overflow:hidden}
+.chat-panel.open{display:flex}
+@media(min-width:821px){.chat-panel{right:24px;left:auto;width:430px;bottom:24px}}
+.chat-head{background:var(--teal-dark);color:#eef7f5;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.chat-head .avatar{width:46px;height:46px;flex-basis:46px;font-size:1.05rem;background:rgba(255,255,255,.16);color:#fff;border:0}
+.chat-head b{display:block;font-size:1.05rem;line-height:1.2}
+.chat-head small{color:#bcd9d2;font-size:.83rem}
+.chat-close{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;
+  width:44px;height:44px;font-size:1.25rem;flex:0 0 44px}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px;background:var(--bg)}
+.msg{max-width:88%;padding:12px 15px;border-radius:16px;font-size:.99rem;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.user{background:var(--teal);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg .src{display:block;margin-top:8px;font-size:.72rem;font-weight:800;letter-spacing:.4px;
+  text-transform:uppercase;color:var(--muted)}
+.msg.user .src{color:rgba(255,255,255,.75)}
+.msg a{font-weight:700}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:11px 14px 4px;background:var(--surface);
+  scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--teal);color:var(--teal);background:var(--surface);
+  border-radius:999px;padding:9px 15px;font-weight:700;min-height:42px;font-size:.92rem}
+.chat-input{display:flex;gap:8px;padding:11px 14px calc(13px + max(env(safe-area-inset-bottom,0px),0px));
+  background:var(--surface);align-items:flex-end}
+.chat-input textarea{flex:1;min-height:50px;max-height:110px;padding:12px 14px;border-radius:14px}
+.icon-btn{width:50px;height:50px;flex:0 0 50px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface2);display:grid;place-items:center;color:var(--ink)}
+.icon-btn.send{background:var(--teal);color:#fff;border-color:var(--teal)}
+.icon-btn.listening{background:var(--danger);color:#fff}
+.chat-settings{border-top:1px solid var(--line);background:var(--surface);padding:0 14px}
+.chat-settings summary{padding:11px 2px;font-weight:700;cursor:pointer;min-height:44px;font-size:.92rem;color:var(--muted)}
+.chat-settings .set-body{padding:2px 0 16px;display:grid;gap:11px}
+.chat-settings label{font-size:.88rem;font-weight:700;display:block;margin-bottom:5px}
+.chat-settings input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);min-height:46px}
+.chat-settings p{margin:0;color:var(--muted);font-size:.85rem}
+.chat-disc{padding:8px 16px 0;background:var(--surface);color:var(--muted);font-size:.8rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Dr. Apoorva Singh Clinic — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+      </span>
+      <span><b>Dr. Apoorva Singh Clinic</b><small>Internal Medicine · Lucknow</small></span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#fees">Fees &amp; Timing</a>
+      <a href="#services">Services</a>
+      <a href="#about">Doctor</a>
+      <a href="#location">Location</a>
+      <a class="nav-book" href="#book">Book Appointment</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="status-pill" id="statusPill" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">Clinic timing check ho raha hai…</span>
+        </span>
+        <h1>Dr. Apoorva Singh</h1>
+        <p class="quals">MBBS (KGMU) · MD Medicine (JIPMER)</p>
+        <p class="sub">Consultant Physician &amp; Internal Medicine Specialist. Diabetes, BP, thyroid,
+          bukhar, pet, saans aur dil se judi beemariyon ka ilaaj — clinic par ya online video consultation se.</p>
+        <div class="rating" aria-label="Google rating 4.9 out of 5, 39 reviews">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span>4.9</span><small>Google par 39 reviews</small>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="#book">Appointment Book Karein</a>
+          <a class="btn btn-wa" href="https://wa.me/919214009332?text=Namaste%20Doctor%2C%20mujhe%20appointment%20book%20karna%20hai." target="_blank" rel="noopener">WhatsApp Karein</a>
+          <a class="btn btn-outline" href="tel:+919214009332">Call: 92140 09332</a>
+        </div>
+        <svg class="ecg" viewBox="0 0 700 44" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 22 H120 l10-14 14 28 10-14 H300 l10-14 14 28 10-14 H480 l10-14 14 28 10-14 H700"/>
+        </svg>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-head">
+          <span class="avatar" aria-hidden="true">AS</span>
+          <div>
+            <h2>Dr. Apoorva Singh</h2>
+            <p>Consultant Physician &amp; Internal Medicine Specialist</p>
+          </div>
+        </div>
+        <ul class="cred-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>MBBS</strong> — King George's Medical University (KGMU), Lucknow</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>MD Medicine</strong> — JIPMER, Puducherry</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ex-Senior Resident, Neurology</strong> — KGMU</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clinic: Semra, Faizabad Road — BBD University ke paas, Lucknow</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEES & TIMING -->
+  <section id="fees" class="wrap" aria-labelledby="fees-h">
+    <div class="sec-head">
+      <h2 id="fees-h">Fees aur Timing</h2>
+      <p>Saaf jaankari, koi chhupa charge nahi. Booking ke baad clinic WhatsApp/call par confirm karega.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Clinic Visit</h3>
+        <div class="fee-big">₹500 <small>/ visit</small></div>
+        <p>Clinic aakar doctor se milkar jaanch aur ilaaj. Purani reports saath laayein.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Online Consultation</h3>
+        <div class="fee-big">₹900 <small>/ video call</small></div>
+        <p>Ghar baithe video call par salah. Reports WhatsApp par pehle bhej dein.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Clinic Timing</h3>
+        <table class="hours-table">
+          <tr data-days="1,2,3,4,5,6"><td>Mon – Sat<span class="today-tag" hidden>Aaj</span></td><td>5:00 – 8:00 PM</td></tr>
+          <tr data-days="0"><td>Sunday<span class="today-tag" hidden>Aaj</span></td><td>10:00 AM – 12:00 PM</td></tr>
+        </table>
+        <p id="nextOpenNote" style="margin-top:10px"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="wrap" aria-labelledby="book-h">
+    <div class="sec-head">
+      <h2 id="book-h">Appointment Book Karein</h2>
+      <p>Form bharein, token milega. Phir ek tap mein WhatsApp par clinic ko bhej dein —
+        <strong>booking tabhi pakki hogi jab clinic WhatsApp ya call par confirm kare.</strong></p>
+    </div>
+    <div class="booking-grid">
+      <div class="card">
+        <div class="form-error" id="formError" role="alert"></div>
+        <form id="bookForm" novalidate>
+          <div class="two">
+            <div class="field">
+              <label class="flabel" for="fName">Patient ka naam *</label>
+              <input type="text" id="fName" autocomplete="name" placeholder="Jaise: Ramesh Kumar" required>
+            </div>
+            <div class="field">
+              <label class="flabel" for="fMobile">Mobile number (WhatsApp) *</label>
+              <input type="tel" id="fMobile" autocomplete="tel" inputmode="tel" placeholder="10-digit number" required>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label class="flabel" for="fAge">Umar (age) *</label>
+              <input type="number" id="fAge" inputmode="numeric" min="1" max="120" placeholder="Jaise: 35" required>
+            </div>
+            <div class="field">
+              <label class="flabel" for="fGender">Gender <small>(optional)</small></label>
+              <select id="fGender">
+                <option value="">Select karein</option>
+                <option>Female</option><option>Male</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel" id="visitLabel">Visit type chunein *</span>
+            <div class="visit-types" role="radiogroup" aria-labelledby="visitLabel">
+              <label>
+                <input type="radio" name="visit" value="Clinic Visit" data-fee="500" checked>
+                <b>Clinic aakar</b>
+                <span class="vfee">₹500</span>
+                <small>Semra, Faizabad Road clinic par</small>
+              </label>
+              <label>
+                <input type="radio" name="visit" value="Online Consultation" data-fee="900">
+                <b>Online video call</b>
+                <span class="vfee">₹900</span>
+                <small>Ghar se, phone par</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="fDate">Date chunein <small>(agle 7 din)</small> *</label>
+            <select id="fDate" required></select>
+          </div>
+
+          <div class="field">
+            <span class="flabel" id="slotLabel">Time chunein *</span>
+            <div class="slots" id="slots" role="group" aria-labelledby="slotLabel"></div>
+            <p class="slot-note" id="slotNote"></p>
+          </div>
+
+          <div class="field">
+            <label class="flabel" for="fSymptoms">Kya takleef hai? <small>(short mein likhein)</small></label>
+            <textarea id="fSymptoms" placeholder="Jaise: 2 din se bukhar aur khansi hai / sugar ki report dikhani hai"></textarea>
+          </div>
+
+          <div class="confirm-note">
+            Form submit karne par token banega. Uske baad <strong>“WhatsApp par Confirm Karein”</strong>
+            button dabakar details clinic ko bhejein — clinic ke reply ke baad hi appointment pakki mani jayegi.
+            Koi online payment nahi liya jata.
+          </div>
+
+          <button type="submit" class="btn btn-teal">Token Banayein — <span id="feeBtn">₹500</span></button>
+        </form>
+
+        <div class="success" id="successBox" aria-live="polite">
+          <h3>Token ban gaya!</h3>
+          <p style="margin:0">Aapka token number: <span class="token" id="sToken"></span></p>
+          <ul class="summary-list" id="sSummary"></ul>
+          <p style="margin:10px 0 16px"><strong>Abhi booking pakki nahi hai.</strong>
+            Neeche wale button se WhatsApp par clinic ko details bhejein.
+            Clinic confirm kare tabhi appointment final hogi.</p>
+          <a class="btn btn-wa" id="waConfirm" href="#" target="_blank" rel="noopener" style="width:100%">
+            WhatsApp par Confirm Karein
+          </a>
+          <p style="margin:12px 0 0;font-size:.93rem;color:var(--muted)">
+            WhatsApp nahi hai? Call karein: <a href="tel:+919214009332"><strong>+91 92140 09332</strong></a>
+            aur token number bata dein.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" aria-labelledby="my-h">
+        <h3 id="my-h" style="font-size:1.3rem">Meri Bookings</h3>
+        <p style="margin-top:4px">Isi phone/browser mein banaye gaye token yahan dikhte hain.</p>
+        <div id="myBookings" style="margin-top:16px"></div>
+        <div class="confirm-note" style="margin-bottom:0">
+          <strong>Note:</strong> Yahan dikhna matlab sirf token bana hai.
+          Pakki appointment ke liye clinic ka WhatsApp/call confirmation zaroori hai.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap" aria-labelledby="svc-h">
+    <div class="sec-head">
+      <h2 id="svc-h">Kis-kis beemari ka ilaaj hota hai?</h2>
+      <p>Internal medicine ki aam aur lambe samay wali beemariyon ki jaanch, ilaaj aur follow-up.</p>
+    </div>
+    <div class="services" id="serviceGrid"></div>
+  </section>
+
+  <!-- ABOUT + LOCATION -->
+  <section id="about" class="wrap" aria-labelledby="about-h">
+    <div class="sec-head">
+      <h2 id="about-h">Doctor ke baare mein</h2>
+    </div>
+    <div class="about-grid">
+      <article class="card">
+        <p style="margin-top:0"><strong>Dr. Apoorva Singh</strong> ek Consultant Physician aur Internal Medicine
+          Specialist hain. Unhone <strong>MBBS KGMU (Lucknow)</strong> aur <strong>MD Medicine JIPMER</strong>
+          se kiya hai, aur KGMU mein <strong>Neurology ke Senior Resident</strong> bhi rahe hain.</p>
+        <p>Diabetes, high BP, thyroid, dil, kidney, pet-liver, saans aur dimaag/nas (migraine, epilepsy,
+          stroke follow-up) se judi beemariyon mein woh jaanch, sahi ilaaj aur regular follow-up par dhyan dete hain —
+          bina faltu test aur bina ghumaye, seedhi salah ke saath.</p>
+        <p style="margin-bottom:0">Google par patients ne clinic ko <strong>4.9★ (39 reviews)</strong> diya hai.</p>
+      </article>
+      <article class="card" id="location">
+        <h3>Clinic ka pata</h3>
+        <address>
+          House No. A-20, Dayal Residency,<br>
+          Faizabad Road, Semra,<br>
+          Lucknow, Uttar Pradesh 226028<br>
+          <span style="color:var(--muted)">(BBD University ke paas, Croma ke nazdeek)</span>
+        </address>
+        <p style="margin-top:14px">Phone / WhatsApp:
+          <a href="tel:+919214009332"><strong>+91 92140 09332</strong></a></p>
+        <div class="loc-actions">
+          <a class="btn btn-teal" style="width:auto" href="https://share.google/ToVX7thWkbZ4XYBKG" target="_blank" rel="noopener">Google Maps par Directions</a>
+          <a class="btn btn-soft" href="tel:+919214009332">Call Karein</a>
+          <a class="btn btn-wa" href="https://wa.me/919214009332?text=Namaste%20Doctor%2C%20mujhe%20appointment%20book%20karna%20hai." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="emergency" style="margin-top:16px" role="note">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="currentColor"/></svg>
+      <p><strong>Emergency ho to intezaar na karein.</strong>
+        Seene mein dard, saans phoolna, behoshi, tez khoon behna ya achanak kamzori/boldne mein dikkat ho to
+        turant <strong>108</strong> par call karein ya sabse paas ke hospital jayein. Clinic appointment ka wait na karein.</p>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <p><strong>Dr. Apoorva Singh Clinic</strong> · A-20, Dayal Residency, Faizabad Road, Semra, Lucknow 226028 ·
+      <a href="tel:+919214009332">+91 92140 09332</a></p>
+    <p>Mon–Sat 5–8 PM · Sunday 10 AM–12 PM · Clinic visit ₹500 · Online consultation ₹900</p>
+    <p>Is website ka chatbot sirf aam jaankari deta hai, doctor ki salah ki jagah nahi leta.
+      Dawai hamesha doctor se poochh kar hi lein.</p>
+  </footer>
+</main>
+
+<!-- Mobile bottom bar -->
+<nav class="bottombar" aria-label="Quick actions">
+  <a class="bb-call" href="tel:+919214009332">Call</a>
+  <a class="bb-wa" href="https://wa.me/919214009332?text=Namaste%20Doctor%2C%20mujhe%20appointment%20book%20karna%20hai." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="bb-book" href="#book">Book Appointment</a>
+</nav>
+
+<!-- Chat -->
+<button class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-controls="chatPanel">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  Clinic Assistant
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Clinic Assistant chatbot">
+  <div class="chat-head">
+    <span class="avatar" aria-hidden="true">+</span>
+    <span><b>Clinic Assistant</b><small>Fees, timing, booking aur aam beemari ki salah</small></span>
+    <button class="chat-close" id="chatClose" aria-label="Chat band karein">×</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chips" id="chips" aria-label="Quick questions"></div>
+  <p class="chat-disc">Ye assistant aam jaankari deta hai — dawai/prescription doctor hi denge. Emergency: 108</p>
+  <div class="chat-input">
+    <button class="icon-btn" id="micBtn" aria-label="Bolkar poochhein (voice input)">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <textarea id="chatText" rows="1" placeholder="Apna sawaal likhein… jaise: bukhar hai, kya karun?" aria-label="Chat message"></textarea>
+    <button class="icon-btn send" id="sendBtn" aria-label="Message bhejein">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L20 4l-4.5 16-3.7-6.3L4 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <details class="chat-settings">
+    <summary>AI settings (optional — free API key)</summary>
+    <div class="set-body">
+      <p>Bina key ke bhi assistant kaam karta hai (verified jaankari + free AI + offline salah).
+        Agar aapke paas free key hai to yahan daalne se jawab aur behtar honge. Key sirf isi browser mein rehti hai.</p>
+      <div>
+        <label for="groqKey">Groq free API key (optional)</label>
+        <input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off">
+      </div>
+      <div>
+        <label for="orKey">OpenRouter free API key (optional)</label>
+        <input type="password" id="orKey" placeholder="sk-or-…" autocomplete="off">
+      </div>
+      <button class="btn btn-ghost" id="saveKeys" type="button" style="min-height:46px">Key Save Karein</button>
+      <p id="keySaved" aria-live="polite"></p>
+    </div>
+  </details>
+</div>
+
+<script>
+"use strict";
+/* ================= Verified clinic facts ================= */
+var CLINIC = {
+  doctor: "Dr. Apoorva Singh",
+  phoneDisplay: "+91 92140 09332",
+  phoneIntl: "919214009332",
+  address: "House No. A-20, Dayal Residency, Faizabad Road, Semra, Lucknow, UP 226028 (BBD University ke paas, Croma ke nazdeek)",
+  feeClinic: 500, feeOnline: 900,
+  maps: "https://share.google/ToVX7thWkbZ4XYBKG"
+};
+/* hours by JS day (0=Sun): [openHour, closeHour] in 24h IST */
+function hoursForDay(day){ return day === 0 ? [10,12] : [17,20]; }
+function fmtHour(h){
+  if(h === 12) return "12:00 PM";
+  if(h < 12) return h + ":00 AM";
+  return (h-12) + ":00 PM";
+}
+function fmtTime(h,m){
+  var ap = h >= 12 ? "PM" : "AM";
+  var hh = h % 12; if(hh === 0) hh = 12;
+  return hh + ":" + (m < 10 ? "0"+m : m) + " " + ap;
+}
+/* Current time in India (IST), regardless of visitor timezone */
+function nowIST(){
+  var parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",
+    year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false,
+    weekday:"short"}).formatToParts(new Date());
+  var o = {};
+  parts.forEach(function(p){ o[p.type] = p.value; });
+  var days = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  return { year:+o.year, month:+o.month, date:+o.day,
+           hour:(+o.hour)%24, minute:+o.minute, day:days[o.weekday] };
+}
+var DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+/* ================= Live open/closed status ================= */
+function clinicStatus(){
+  var n = nowIST();
+  var hrs = hoursForDay(n.day);
+  var mins = n.hour*60 + n.minute;
+  if(mins >= hrs[0]*60 && mins < hrs[1]*60){
+    return { open:true, text:"Clinic abhi KHULA hai · " + fmtHour(hrs[1]) + " tak" };
+  }
+  if(mins < hrs[0]*60){
+    return { open:false, text:"Clinic abhi band hai · Aaj " + fmtHour(hrs[0]) + " baje khulega" };
+  }
+  var nd = (n.day + 1) % 7, nh = hoursForDay(nd);
+  return { open:false, text:"Clinic abhi band hai · Kal (" + DAY_SHORT[nd] + ") " + fmtHour(nh[0]) + " baje khulega" };
+}
+function renderStatus(){
+  var s = clinicStatus();
+  var pill = document.getElementById("statusPill");
+  pill.classList.toggle("closed", !s.open);
+  document.getElementById("statusText").textContent = s.text;
+  document.getElementById("nextOpenNote").innerHTML =
+    "<strong>" + (s.open ? "Abhi khula hai." : "Abhi band hai.") + "</strong> " +
+    "Appointment ke liye neeche form bharein ya WhatsApp karein.";
+  var today = nowIST().day;
+  document.querySelectorAll(".hours-table tr").forEach(function(tr){
+    var days = tr.getAttribute("data-days").split(",").map(Number);
+    var tag = tr.querySelector(".today-tag");
+    if(tag) tag.hidden = days.indexOf(today) === -1;
+  });
+}
+renderStatus();
+setInterval(renderStatus, 60000);
+
+/* ================= Services ================= */
+var SERVICES = [
+  ["Diabetes (Sugar)", "Sugar ki jaanch, dawai ka sahi plan aur regular follow-up."],
+  ["BP aur Dil (Heart)", "High BP, cholesterol aur dil se judi takleefon ki dekhbhaal."],
+  ["Thyroid", "Hypothyroid / hyperthyroid ki jaanch aur ilaaj."],
+  ["Bukhar aur Infection", "Viral bukhar, typhoid, dengue jaise infection ki jaanch."],
+  ["Saans (Respiratory)", "Khansi, asthma, allergy aur saans ki takleef."],
+  ["Pet, Aant aur Liver", "Acidity, pet dard, fatty liver aur pachan ki samasya."],
+  ["Kidney", "Kidney ki jaanch, reports ki salah aur follow-up."],
+  ["Jodon ka Dard / Autoimmune", "Gathiya aur jodon se judi lambe samay ki takleef."],
+  ["Khoon (Blood) ki Samasya", "Anemia (khoon ki kami) aur blood reports ki jaanch."],
+  ["Dimaag / Nas (Neurology)", "Migraine, epilepsy aur stroke ke baad ka follow-up."]
+];
+document.getElementById("serviceGrid").innerHTML = SERVICES.map(function(s){
+  return '<article class="service"><h3>' +
+    '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>' +
+    s[0] + '</h3><p>' + s[1] + '</p></article>';
+}).join("");
+
+/* ================= Booking ================= */
+var dateSel = document.getElementById("fDate");
+var slotsBox = document.getElementById("slots");
+var slotNote = document.getElementById("slotNote");
+var selectedSlot = null;
+var dateOptions = []; /* {value,label,day,isToday} */
+
+(function buildDates(){
+  var n = nowIST();
+  var base = new Date(Date.UTC(n.year, n.month-1, n.date));
+  for(var i=0;i<7;i++){
+    var d = new Date(base.getTime() + i*86400000);
+    var day = d.getUTCDay();
+    var label = (i===0 ? "Aaj, " : i===1 ? "Kal, " : "") +
+      DAY_SHORT[day] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear() +
+      "  ·  " + (day===0 ? "10 AM–12 PM" : "5–8 PM");
+    var value = d.getUTCFullYear() + "-" + String(d.getUTCMonth()+1).padStart(2,"0") + "-" +
+                String(d.getUTCDate()).padStart(2,"0");
+    dateOptions.push({value:value,label:label,day:day,isToday:i===0,
+      pretty: DAY_NAMES[day] + ", " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear()});
+    var opt = document.createElement("option");
+    opt.value = value; opt.textContent = label;
+    dateSel.appendChild(opt);
+  }
+})();
+
+function renderSlots(){
+  selectedSlot = null;
+  slotsBox.innerHTML = "";
+  var opt = dateOptions[dateSel.selectedIndex];
+  if(!opt) return;
+  var hrs = hoursForDay(opt.day);
+  var n = nowIST();
+  var nowMins = n.hour*60 + n.minute;
+  var anyLeft = false;
+  for(var h=hrs[0]; h<hrs[1]; h++){
+    [0,30].forEach(function(m){
+      var label = fmtTime(h,m);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "slot"; btn.textContent = label;
+      btn.setAttribute("aria-pressed","false");
+      var past = opt.isToday && (h*60+m) <= nowMins;
+      if(past){ btn.disabled = true; btn.title = "Ye time nikal gaya"; }
+      else anyLeft = true;
+      btn.addEventListener("click", function(){
+        slotsBox.querySelectorAll(".slot").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        selectedSlot = label;
+        slotNote.textContent = "Chuna gaya time: " + opt.pretty + ", " + label;
+      });
+      slotsBox.appendChild(btn);
+    });
+  }
+  slotNote.textContent = anyLeft
+    ? (opt.day===0 ? "Sunday ko clinic subah 10 baje se dopahar 12 baje tak khulta hai."
+                   : "Mon–Sat clinic shaam 5 baje se raat 8 baje tak khulta hai.")
+    : "Aaj ke saare time nikal gaye hain. Kripya kal ya aage ki date chunein.";
+}
+dateSel.addEventListener("change", renderSlots);
+renderSlots();
+
+document.querySelectorAll('input[name="visit"]').forEach(function(r){
+  r.addEventListener("change", function(){
+    document.getElementById("feeBtn").textContent = "₹" + r.getAttribute("data-fee");
+  });
+});
+
+/* ---- My bookings (this device only) ---- */
+var LS_KEY = "das_bookings_v1";
+function loadBookings(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){ return []; }
+}
+function saveBookings(list){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(list)); }catch(e){}
+}
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function renderMyBookings(){
+  var box = document.getElementById("myBookings");
+  var list = loadBookings();
+  if(!list.length){
+    box.innerHTML = '<div class="empty">Abhi koi booking token nahi bana hai.<br>Form bharte hi token yahan dikhega.</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(b, i){
+    return '<div class="my-booking"><div class="mb-top"><div>' +
+      '<b>' + esc(b.token) + ' · ' + esc(b.name) + '</b>' +
+      '<p>' + esc(b.visit) + ' · ₹' + esc(b.fee) + '</p>' +
+      '<p>' + esc(b.datePretty) + ' · ' + esc(b.time) + '</p>' +
+      (b.symptoms ? '<p>Takleef: ' + esc(b.symptoms) + '</p>' : '') +
+      '<p><strong>Clinic confirmation baaki hai</strong> — WhatsApp/call par confirm karein.</p>' +
+      '</div><button type="button" class="cancel-btn" data-cancel="' + i + '">Cancel</button></div></div>';
+  }).join("");
+  box.querySelectorAll("[data-cancel]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.dataset.armed){
+        var list2 = loadBookings();
+        list2.splice(+btn.getAttribute("data-cancel"), 1);
+        saveBookings(list2);
+        renderMyBookings();
+      } else {
+        btn.dataset.armed = "1";
+        btn.textContent = "Pakka cancel?";
+        setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = "Cancel"; } }, 3500);
+      }
+    });
+  });
+}
+renderMyBookings();
+
+document.getElementById("bookForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var err = document.getElementById("formError");
+  function fail(msg){
+    err.textContent = msg; err.classList.add("show");
+    err.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  err.classList.remove("show");
+  var name = document.getElementById("fName").value.trim();
+  var mobileRaw = document.getElementById("fMobile").value.replace(/[\s-]/g,"");
+  var mobile = mobileRaw.replace(/^\+91/,"").replace(/^91(?=\d{10}$)/,"");
+  var age = parseInt(document.getElementById("fAge").value, 10);
+  var gender = document.getElementById("fGender").value;
+  var symptoms = document.getElementById("fSymptoms").value.trim();
+  var visitEl = document.querySelector('input[name="visit"]:checked');
+  var opt = dateOptions[dateSel.selectedIndex];
+
+  if(name.length < 2) return fail("Kripya patient ka sahi naam likhein.");
+  if(!/^[6-9]\d{9}$/.test(mobile)) return fail("Mobile number sahi nahi lag raha — 10-digit ka sahi number likhein.");
+  if(!age || age < 1 || age > 120) return fail("Kripya sahi umar (age) likhein.");
+  if(!opt) return fail("Kripya date chunein.");
+  if(!selectedSlot) return fail("Kripya ek time slot chunein. Agar aaj ke slot nikal gaye hain to kal ki date chunein.");
+
+  var token = "DAS-" + Math.random().toString(36).slice(2,6).toUpperCase() +
+              String(Date.now()).slice(-3);
+  var booking = {
+    token: token, name: name, mobile: mobile, age: age, gender: gender,
+    visit: visitEl.value, fee: +visitEl.getAttribute("data-fee"),
+    date: opt.value, datePretty: opt.pretty, time: selectedSlot,
+    symptoms: symptoms, createdAt: new Date().toISOString()
+  };
+  var list = loadBookings();
+  list.unshift(booking);
+  saveBookings(list.slice(0, 20));
+  renderMyBookings();
+
+  document.getElementById("sToken").textContent = token;
+  document.getElementById("sSummary").innerHTML =
+    "<li><span>Patient</span><span>" + esc(name) + " (" + age + " saal" + (gender ? ", " + esc(gender) : "") + ")</span></li>" +
+    "<li><span>Mobile</span><span>+91 " + esc(mobile) + "</span></li>" +
+    "<li><span>Visit</span><span>" + esc(booking.visit) + " · ₹" + booking.fee + "</span></li>" +
+    "<li><span>Date &amp; Time</span><span>" + esc(opt.pretty) + ", " + esc(selectedSlot) + "</span></li>" +
+    (symptoms ? "<li><span>Takleef</span><span>" + esc(symptoms) + "</span></li>" : "");
+
+  var msg =
+    "Namaste Doctor, appointment book karna hai.\n" +
+    "Token: " + token + "\n" +
+    "Naam: " + name + "\n" +
+    "Mobile: +91 " + mobile + "\n" +
+    "Umar: " + age + (gender ? " (" + gender + ")" : "") + "\n" +
+    "Visit: " + booking.visit + " (Fees ₹" + booking.fee + ")\n" +
+    "Date: " + opt.pretty + "\n" +
+    "Time: " + selectedSlot + "\n" +
+    (symptoms ? "Takleef: " + symptoms + "\n" : "") +
+    "Kripya confirm kar dein. Dhanyavaad.";
+  document.getElementById("waConfirm").href =
+    "https://wa.me/" + CLINIC.phoneIntl + "?text=" + encodeURIComponent(msg);
+
+  var box = document.getElementById("successBox");
+  box.classList.add("show");
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+/* ================= Chatbot ================= */
+var panel = document.getElementById("chatPanel");
+var msgs = document.getElementById("chatMsgs");
+var chatText = document.getElementById("chatText");
+var chatOpened = false;
+
+function openChat(){
+  panel.classList.add("open");
+  if(!chatOpened){
+    chatOpened = true;
+    addMsg("bot",
+      "Namaste! Main Dr. Apoorva Singh Clinic ka assistant hun.\n\n" +
+      "Aap mujhse poochh sakte hain:\n" +
+      "• Fees aur timing\n• Appointment kaise book karein\n" +
+      "• Bukhar, sardi-khansi, pet dard jaisi aam takleef mein ghar par kya karein\n\n" +
+      "Dhyaan dein: main dawai/prescription nahi deta — wo doctor hi denge.",
+      "Clinic Assistant");
+  }
+  setTimeout(function(){ chatText.focus(); }, 60);
+}
+function closeChat(){ panel.classList.remove("open"); }
+document.getElementById("chatFab").addEventListener("click", function(){
+  panel.classList.contains("open") ? closeChat() : openChat();
+});
+document.getElementById("chatClose").addEventListener("click", closeChat);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeChat(); });
+
+var CHIPS = ["Fees kitni hai?", "Timing kya hai?", "Bukhar hai, kya karun?",
+             "Appointment book karna hai", "Clinic kahan hai?", "Pet dard ho raha hai"];
+var chipsBox = document.getElementById("chips");
+CHIPS.forEach(function(c){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = c;
+  b.addEventListener("click", function(){ sendUser(c); });
+  chipsBox.appendChild(b);
+});
+
+function addMsg(who, text, src){
+  var d = document.createElement("div");
+  d.className = "msg " + who;
+  d.textContent = text;
+  if(src){
+    var s = document.createElement("span");
+    s.className = "src"; s.textContent = src;
+    d.appendChild(s);
+  }
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+function showTyping(){
+  var d = document.createElement("div");
+  d.className = "msg bot typing";
+  d.innerHTML = "<i></i><i></i><i></i>";
+  d.setAttribute("aria-label","Assistant jawab likh raha hai");
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+/* ---- Safety + verified offline knowledge ---- */
+var DISCLAIMER = "\n\nYe sirf aam jaankari hai, doctor ki salah ki jagah nahi. " +
+  "Dawai apne man se na lein. Takleef zyada ho ya bani rahe to appointment book karke doctor ko dikhayein — " +
+  "clinic " + CLINIC.phoneDisplay + " par call/WhatsApp karein.";
+var RED_FLAGS = "\n\nTurant doctor/hospital jayein agar: saans phoolna, seene mein dard, behoshi/chakkar se girna, " +
+  "khoon aana, 3 din se zyada tez bukhar, paani ki kami (muh sookhna, peshaab kam hona) ho. Emergency mein 108 par call karein.";
+
+var EMERGENCY_RE = /(chest pain|seene me(in)? dard|saans (phool|nahi|ruk)|behosh|heart attack|stroke|khoon (aa|beh|nikal)|bleeding|suicid|khudkushi|zeher|poison)/i;
+
+var HEALTH_TOPICS = [
+  { re:/(bukhar|fever|temperature|tapman)/i,
+    text:"Bukhar mein ghar par ye karein:\n" +
+      "• Poora aaram karein, zyada kaam na karein\n" +
+      "• Paani, ORS, nimbu-paani ya soup thoda-thoda karke peete rahein\n" +
+      "• Halka khana khayein (khichdi, daliya, soup)\n" +
+      "• Thermometer se bukhar naapte rahein aur note karein\n" +
+      "• Thande paani ki patti maathe par rakh sakte hain\n" +
+      "• Bina doctor ki salah ke koi dawai/antibiotic na lein" + RED_FLAGS + DISCLAIMER },
+  { re:/(sardi|khansi|cold|cough|gala|naak band|chheenk)/i,
+    text:"Sardi-khansi mein ghar par ye karein:\n" +
+      "• Garam paani peete rahein, bhaap (steam) le sakte hain\n" +
+      "• Namak wale garam paani se gargle karein\n" +
+      "• Aaram karein aur thandi cheezon se bachein\n" +
+      "• Dhool-dhuan se door rahein\n" +
+      "• Bina doctor ki salah ke khansi ki dawai/antibiotic na lein" + RED_FLAGS + DISCLAIMER },
+  { re:/(pet dard|pet me(in)? dard|stomach|acidity|gas|apach|badha?zmi)/i,
+    text:"Pet dard/acidity mein ghar par ye karein:\n" +
+      "• Halka, kam tel-masala wala khana khayein; thoda-thoda karke khayein\n" +
+      "• Paani peete rahein, chai-coffee aur bahar ka khana kam karein\n" +
+      "• Khana khakar turant na letein, thoda tahlein\n" +
+      "• Pet par garam sek se aaram mil sakta hai\n" +
+      "• Apne man se dard ki dawai baar-baar na lein" + RED_FLAGS + DISCLAIMER },
+  { re:/(sir dard|headache|migraine|sar dard)/i,
+    text:"Sir dard mein ghar par ye karein:\n" +
+      "• Andheri, shaant jagah par aaram karein\n" +
+      "• Paani peeyein — kai baar paani ki kami se sir dard hota hai\n" +
+      "• Phone/screen se break lein, neend poori karein\n" +
+      "• BP ki samasya hai to BP check karke note karein" +
+      "\n\nTurant hospital jayein agar: achanak bahut tez sir dard, ulti, nazar dhundli, " +
+      "bolne/haath-pair mein kamzori ya behoshi ho. Emergency: 108." + DISCLAIMER },
+  { re:/(ulti|dast|loose motion|diarrh|vomit|pet kharab)/i,
+    text:"Ulti-dast mein sabse zaroori hai paani ki kami na hone dena:\n" +
+      "• ORS ka ghol thoda-thoda karke baar-baar peeyein\n" +
+      "• Halka khana (khichdi, dahi-chawal, kela) lein\n" +
+      "• Bahar ka khana aur zyada tel-masala band karein\n" +
+      "• Haath dhokar khayein" +
+      "\n\nTurant doctor/hospital jayein agar: peshaab bahut kam ho, muh sookhe, chakkar aaye, " +
+      "dast/ulti mein khoon aaye, ya bachcha/buzurg mareez ho. Emergency: 108." + DISCLAIMER },
+  { re:/(kamzori|weakness|thakan|chakkar|dizziness)/i,
+    text:"Kamzori/chakkar mein ghar par ye karein:\n" +
+      "• Turant baith ya let jayein, akele gaadi na chalayein\n" +
+      "• Paani peeyein, samay par halka khana khayein\n" +
+      "• Neend poori karein\n" +
+      "• Agar sugar/BP ki beemari hai to reading note karke doctor ko batayein" + RED_FLAGS + DISCLAIMER },
+  { re:/(sugar|diabetes|bp|blood pressure|thyroid)/i,
+    text:"Sugar/BP/thyroid lambe samay ki beemariyan hain — inmein regular jaanch aur doctor ki " +
+      "dekh-rekh zaroori hai:\n" +
+      "• Apni reading (sugar/BP) ghar par note karke rakhein\n" +
+      "• Doctor ki di dawai bina poochhe band ya kam-zyada na karein\n" +
+      "• Namak, cheeni aur tel wala khana kam karein; roz thoda tahlein\n" +
+      "• Purani reports lekar clinic aayein — Dr. Apoorva Singh diabetes, BP aur thyroid ka ilaaj karte hain" +
+      RED_FLAGS + DISCLAIMER },
+  { re:/(dawai|medicine|prescription|tablet|antibiotic|dose|khau?n|le lun|le lu)/i,
+    text:"Maaf kijiye, main koi dawai ya dose nahi bata sakta — galat dawai nuksaan kar sakti hai. " +
+      "Dawai mareez ki umar, wazan, doosri beemariyon aur jaanch dekhkar doctor hi dete hain.\n\n" +
+      "Aap appointment book karke doctor se salah lein (clinic visit ₹" + CLINIC.feeClinic +
+      ", online ₹" + CLINIC.feeOnline + "), ya " + CLINIC.phoneDisplay + " par WhatsApp karein." + DISCLAIMER }
+];
+
+function offlineAnswer(q){
+  var s = q.toLowerCase();
+  if(EMERGENCY_RE.test(s)){
+    return { src:"Safety Alert", text:
+      "⚠ Ye emergency ke lakshan ho sakte hain. Intezaar na karein:\n" +
+      "• Turant 108 par call karein ya sabse paas ke hospital jayein\n" +
+      "• Mareez ko aaram se bithayein/letayein, akele na chhodein\n" +
+      "• Clinic appointment ka wait bilkul na karein\n\n" +
+      "Clinic ka number: " + CLINIC.phoneDisplay };
+  }
+  if(/(fees|fee|charge|kitne|kitna|price|cost|paisa|rupee|₹)/i.test(s)){
+    return { src:"Verified jaankari", text:
+      "Clinic ki fees:\n• Clinic aakar visit: ₹" + CLINIC.feeClinic + "\n" +
+      "• Online video consultation: ₹" + CLINIC.feeOnline + "\n\n" +
+      "Koi online payment nahi liya jata. Booking WhatsApp/call par clinic confirm karta hai." };
+  }
+  if(/(timing|time|khula|band|open|close|kab|hours|samay)/i.test(s)){
+    var st = clinicStatus();
+    return { src:"Verified jaankari", text:
+      "Clinic timing:\n• Monday–Saturday: shaam 5:00 – 8:00 PM\n" +
+      "• Sunday: subah 10:00 AM – dopahar 12:00 PM\n\n" + st.text + ".\n" +
+      "Appointment ke liye page par form bharein ya " + CLINIC.phoneDisplay + " par WhatsApp karein." };
+  }
+  if(/(address|pata|kahan|location|direction|map|kaise (aau|pahun))/i.test(s)){
+    return { src:"Verified jaankari", text:
+      "Clinic ka pata:\n" + CLINIC.address + "\n\n" +
+      "Directions ke liye page par 'Google Maps par Directions' button dabayein.\n" +
+      "Phone/WhatsApp: " + CLINIC.phoneDisplay };
+  }
+  if(/(book|appointment|token|milna|dikha)/i.test(s)){
+    return { src:"Verified jaankari", text:
+      "Appointment book karna aasan hai:\n" +
+      "1. Isi page par 'Appointment Book Karein' form bharein (naam, mobile, date, time)\n" +
+      "2. Token milega — phir 'WhatsApp par Confirm Karein' button dabayein\n" +
+      "3. Clinic WhatsApp par confirm kare to booking pakki\n\n" +
+      "Fees: clinic visit ₹" + CLINIC.feeClinic + ", online ₹" + CLINIC.feeOnline + ".\n" +
+      "Seedha call/WhatsApp bhi kar sakte hain: " + CLINIC.phoneDisplay };
+  }
+  if(/(doctor|qualification|degree|mbbs|md|experience|kaun)/i.test(s)){
+    return { src:"Verified jaankari", text:
+      "Dr. Apoorva Singh — Consultant Physician & Internal Medicine Specialist.\n" +
+      "• MBBS (KGMU, Lucknow)\n• MD Medicine (JIPMER)\n" +
+      "• Ex-Senior Resident, Neurology (KGMU)\n\n" +
+      "Google rating: 4.9★ (39 reviews)." };
+  }
+  if(/(service|ilaaj|beemari|treat|specialist|kis)/i.test(s)){
+    return { src:"Verified jaankari", text:
+      "Clinic mein in beemariyon ka ilaaj hota hai:\n" +
+      "Diabetes, BP/dil, thyroid, bukhar/infection, saans (asthma/khansi), " +
+      "pet-aant-liver, kidney, jodon ka dard, khoon ki kami (anemia), aur " +
+      "migraine/epilepsy/stroke follow-up.\n\n" +
+      "Apni takleef likhkar bhejein, main aam salah dunga — ya appointment book karein." };
+  }
+  if(/(phone|number|call|whatsapp|contact|sampark)/i.test(s)){
+    return { src:"Verified jaankari", text:
+      "Clinic ka phone/WhatsApp number: " + CLINIC.phoneDisplay + "\n" +
+      "Timing: Mon–Sat 5–8 PM, Sunday 10 AM–12 PM." };
+  }
+  if(/(namaste|hello|hi|hey|salaam)/i.test(s) && s.length < 25){
+    return { src:"Clinic Assistant", text:
+      "Namaste! Kaise madad karun?\nAap fees, timing, booking ke baare mein poochh sakte hain, " +
+      "ya apni takleef batayein (jaise: bukhar hai, pet dard hai) — main ghar par kya karein, ye bataunga." };
+  }
+  for(var i=0;i<HEALTH_TOPICS.length;i++){
+    if(HEALTH_TOPICS[i].re.test(s)){
+      return { src:"Clinic Assistant · Aam salah", text: HEALTH_TOPICS[i].text };
+    }
+  }
+  return null; /* unknown -> try AI chain */
+}
+
+/* ---- Free-tier AI fallback chain ---- */
+var SYSTEM_PROMPT =
+  "You are the Clinic Assistant for Dr. Apoorva Singh Clinic, Lucknow. Reply in simple Hinglish " +
+  "(Roman Hindi mixed with English) unless the user writes pure English. Keep answers short and clear.\n" +
+  "VERIFIED FACTS (never invent or change): Dr. Apoorva Singh, MBBS (KGMU), MD Medicine (JIPMER), " +
+  "Ex-Senior Resident Neurology (KGMU), Consultant Physician & Internal Medicine Specialist. " +
+  "Address: " + CLINIC.address + ". Phone/WhatsApp " + CLINIC.phoneDisplay + ". " +
+  "Hours: Mon-Sat 5-8 PM, Sunday 10 AM-12 noon. Fees: clinic visit Rs 500, online consultation Rs 900. " +
+  "Google rating 4.9 (39 reviews). Services: diabetes, hypertension/heart, thyroid, fever/infections, " +
+  "respiratory, stomach/gut/liver, kidney, joint/autoimmune, blood disorders, migraine/epilepsy/stroke follow-up.\n" +
+  "SAFETY RULES (strict): NEVER prescribe any specific medicine, dose, or antibiotic. Only give safe general " +
+  "home-care (rest, fluids, light food, monitoring). Always mention red flags (breathlessness, chest pain, " +
+  "fainting, blood, fever over 3 days, dehydration) and emergency number 108 for health questions. " +
+  "End health answers with a short disclaimer that this is general information, not medical advice, and " +
+  "suggest booking an appointment. If asked about fees/timing/address, use only the verified facts above.";
+
+function fetchWithTimeout(url, opts, ms){
+  return new Promise(function(resolve, reject){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); reject(new Error("timeout")); }, ms);
+    if(ctrl) opts.signal = ctrl.signal;
+    fetch(url, opts).then(function(r){ clearTimeout(timer); resolve(r); },
+                          function(e){ clearTimeout(timer); reject(e); });
+  });
+}
+function getKey(id){
+  try{ return (localStorage.getItem(id) || "").trim(); }catch(e){ return ""; }
+}
+function aiGuard(text){
+  /* Block any specific-medicine/dose content an AI might slip in */
+  if(/\b\d+\s*(mg|ml)\b/i.test(text) ||
+     /\b(paracetamol|crocin|dolo|ibuprofen|combiflam|azithromycin|amoxicillin|cetirizine|omeprazole|pantoprazole|metformin|aspirin|diclofenac|antibiotic le|tablet le)\b/i.test(text)){
+    return null;
+  }
+  return text.trim();
+}
+function tryGroq(q){
+  var key = getKey("das_groq_key");
+  if(!key) return Promise.reject(new Error("no key"));
+  return fetchWithTimeout("https://api.groq.com/openai/v1/chat/completions", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + key },
+    body: JSON.stringify({ model:"llama-3.1-8b-instant", temperature:0.4, max_tokens:450,
+      messages:[{role:"system",content:SYSTEM_PROMPT},{role:"user",content:q}] })
+  }, 14000).then(function(r){ if(!r.ok) throw new Error("groq " + r.status); return r.json(); })
+  .then(function(j){
+    var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    var safe = t && aiGuard(t);
+    if(!safe) throw new Error("unsafe");
+    return { text:safe, src:"AI · Groq (free)" };
+  });
+}
+function tryOpenRouter(q){
+  var key = getKey("das_or_key");
+  if(!key) return Promise.reject(new Error("no key"));
+  return fetchWithTimeout("https://openrouter.ai/api/v1/chat/completions", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + key,
+              "X-Title":"Dr Apoorva Singh Clinic Assistant" },
+    body: JSON.stringify({ model:"meta-llama/llama-3.3-70b-instruct:free", temperature:0.4, max_tokens:450,
+      messages:[{role:"system",content:SYSTEM_PROMPT},{role:"user",content:q}] })
+  }, 16000).then(function(r){ if(!r.ok) throw new Error("or " + r.status); return r.json(); })
+  .then(function(j){
+    var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    var safe = t && aiGuard(t);
+    if(!safe) throw new Error("unsafe");
+    return { text:safe, src:"AI · OpenRouter (free)" };
+  });
+}
+function tryPollinations(q){
+  var prompt = SYSTEM_PROMPT + "\n\nUser: " + q + "\nAssistant:";
+  return fetchWithTimeout("https://text.pollinations.ai/" + encodeURIComponent(prompt) + "?model=openai",
+    { method:"GET" }, 18000)
+  .then(function(r){ if(!r.ok) throw new Error("pollinations " + r.status); return r.text(); })
+  .then(function(t){
+    var safe = t && aiGuard(t);
+    if(!safe || safe.length < 5) throw new Error("empty");
+    return { text:safe, src:"AI · Pollinations (free)" };
+  });
+}
+var FALLBACK_TEXT =
+  "Maaf kijiye, is sawaal ka pakka jawab mere paas abhi nahi hai.\n\n" +
+  "Aap ye poochh sakte hain: fees, timing, clinic ka pata, appointment booking, " +
+  "ya aam takleef (bukhar, sardi-khansi, pet dard, sir dard, ulti-dast, kamzori).\n\n" +
+  "Seedha clinic se baat karein: " + CLINIC.phoneDisplay + " (call/WhatsApp).\n" +
+  "Timing: Mon–Sat 5–8 PM, Sunday 10 AM–12 PM. Fees: clinic ₹" + CLINIC.feeClinic +
+  ", online ₹" + CLINIC.feeOnline + ".";
+
+function answer(q){
+  var local = offlineAnswer(q);
+  if(local) return Promise.resolve(local);
+  var typing = showTyping();
+  return tryGroq(q)
+    .catch(function(){ return tryOpenRouter(q); })
+    .catch(function(){ return tryPollinations(q); })
+    .then(function(res){ typing.remove(); return res; })
+    .catch(function(){
+      typing.remove();
+      return { text:FALLBACK_TEXT, src:"Clinic Assistant · Offline" };
+    });
+}
+
+var busy = false;
+function sendUser(text){
+  var q = (text || "").trim();
+  if(!q || busy) return;
+  busy = true;
+  addMsg("user", q);
+  chatText.value = "";
+  chatText.style.height = "auto";
+  answer(q).then(function(res){
+    addMsg("bot", res.text, res.src);
+    busy = false;
+  }).catch(function(){
+    addMsg("bot", FALLBACK_TEXT, "Clinic Assistant · Offline");
+    busy = false;
+  });
+}
+document.getElementById("sendBtn").addEventListener("click", function(){ sendUser(chatText.value); });
+chatText.addEventListener("keydown", function(e){
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendUser(chatText.value); }
+});
+chatText.addEventListener("input", function(){
+  chatText.style.height = "auto";
+  chatText.style.height = Math.min(chatText.scrollHeight, 110) + "px";
+});
+
+/* ---- Voice input (graceful fallback) ---- */
+var micBtn = document.getElementById("micBtn");
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!SR){
+  micBtn.title = "Is browser mein voice input nahi hai";
+  micBtn.addEventListener("click", function(){
+    addMsg("bot", "Is browser mein bolkar poochhne ki suvidha nahi hai. Kripya type karke poochhein.", "Clinic Assistant");
+  });
+} else {
+  var recog = new SR();
+  recog.lang = "hi-IN";
+  recog.interimResults = false;
+  var listening = false;
+  micBtn.addEventListener("click", function(){
+    if(listening){ recog.stop(); return; }
+    try{ recog.start(); }catch(e){}
+  });
+  recog.onstart = function(){ listening = true; micBtn.classList.add("listening");
+    chatText.placeholder = "Sun raha hun… boliye"; };
+  recog.onend = function(){ listening = false; micBtn.classList.remove("listening");
+    chatText.placeholder = "Apna sawaal likhein… jaise: bukhar hai, kya karun?"; };
+  recog.onerror = function(){ listening = false; micBtn.classList.remove("listening"); };
+  recog.onresult = function(e){
+    var t = e.results[0][0].transcript;
+    chatText.value = t;
+    sendUser(t);
+  };
+}
+
+/* ---- AI key settings ---- */
+var groqInput = document.getElementById("groqKey");
+var orInput = document.getElementById("orKey");
+if(getKey("das_groq_key")) groqInput.placeholder = "Key saved hai (badalne ke liye nayi daalein)";
+if(getKey("das_or_key")) orInput.placeholder = "Key saved hai (badalne ke liye nayi daalein)";
+document.getElementById("saveKeys").addEventListener("click", function(){
+  try{
+    if(groqInput.value.trim()) localStorage.setItem("das_groq_key", groqInput.value.trim());
+    if(orInput.value.trim()) localStorage.setItem("das_or_key", orInput.value.trim());
+  }catch(e){}
+  groqInput.value = ""; orInput.value = "";
+  document.getElementById("keySaved").textContent =
+    "Key save ho gayi — sirf isi browser mein rahegi. Ab sawaal poochhkar dekhein.";
+});
+</script>
+</body>
+</html>
